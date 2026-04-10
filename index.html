@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>윤관현 ♥ 이채린</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1b2a;
+            --bg-card: #152234;
+            --gold: #c9a96e;
+            --gold-lt: #e8d5a3;
+            --cream: #f0ece3;
+            --muted: #7a8fa6;
+            --border: rgba(201, 169, 110, 0.25);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--cream);
+            font-family: 'Noto Serif KR', serif;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(201, 169, 110, 0.07) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: var(--gold);
+            margin-bottom: 44px;
+        }
+
+        .hero-names-en {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .hero-symbol {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--cream);
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        .hero-names-kr {
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 10px;
+            color: var(--cream);
+            margin-bottom: 54px;
+        }
+
+        .hero-line {
+            width: 1px;
+            height: 56px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            margin: 0 auto 50px;
+        }
+
+        .hero-info {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--gold-lt);
+            line-height: 2.4;
+        }
+
+        /* ── SECTION COMMON ── */
+        section {
+            padding: 72px 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        .label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 19px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-align: center;
+            color: var(--cream);
+            margin-bottom: 44px;
+        }
+
+        /* ── GREETING ── */
+        .greeting-text {
+            font-size: 14px;
+            line-height: 2.6;
+            color: var(--muted);
+            text-align: center;
+            word-break: keep-all;
+        }
+
+        .greeting-text strong {
+            color: var(--cream);
+        }
+
+        /* ── COUNTDOWN ── */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 14px;
+            margin-top: 46px;
+        }
+
+        .cd-item {
+            text-align: center;
+            min-width: 56px;
+        }
+
+        .cd-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+
+        .cd-lbl {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .cd-sep {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            color: var(--border);
+            padding-top: 6px;
+        }
+
+        /* ── GALLERY ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .g-item {
+            background: var(--bg-card);
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .g-item:first-child {
+            grid-column: 1 / -1;
+            aspect-ratio: 4/3;
+        }
+
+        .g-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .g-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* ── VENUE ── */
+        .venue-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 32px 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .v-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .v-time {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .v-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0 0 24px;
+        }
+
+        .v-name {
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .v-hall {
+            font-size: 12px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        .v-addr {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ── MAP ── */
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .map-icon {
+            font-size: 28px;
+        }
+
+        .map-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .map-btn {
+            flex: 1;
+            padding: 13px 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--cream);
+            font-family: 'Noto Serif KR', serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            transition: all 0.25s;
+        }
+
+        .map-btn.primary {
+            background: var(--gold);
+            color: var(--bg);
+            border-color: var(--gold);
+        }
+
+        .map-btn:not(.primary):hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ── TRANSPORT ── */
+        .transport-item {
+            margin-bottom: 28px;
+        }
+
+        .transport-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .t-title {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .t-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .t-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 2.2;
+        }
+
+        /* ── GUESTBOOK ── */
+        .gb-entry {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+
+        .gb-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .gb-name {
+            font-size: 13px;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .gb-date {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .gb-msg {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .gb-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .gb-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .f-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            color: var(--cream);
+            font-family: 'Noto Serif KR', serif;
+            font-size: 13px;
+            outline: none;
+            width: 100%;
+            transition: border-color 0.25s;
+        }
+
+        .f-input:focus {
+            border-color: var(--gold);
+        }
+
+        .f-input::placeholder {
+            color: var(--muted);
+        }
+
+        textarea.f-input {
+            resize: none;
+            height: 96px;
+        }
+
+        .f-submit {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Noto Serif KR', serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.25s;
+            width: 100%;
+        }
+
+        .f-submit:hover {
+            background: var(--gold);
+            color: var(--bg);
+        }
+
+        .gb-empty {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 30px 0 36px;
+        }
+
+        /* ── ACCOUNT ── */
+        .acc-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 22px 24px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .acc-role {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .acc-name {
+            font-size: 15px;
+            color: var(--cream);
+            margin-bottom: 4px;
+        }
+
+        .acc-num {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: 'Noto Serif KR', serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: all 0.25s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .copy-btn:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--gold);
+            color: var(--bg);
+            padding: 12px 24px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 70px 30px 80px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .footer-date {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--muted);
+        }
+
+        /* ── FADE IN ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <p class="hero-sub">2026 · 08 · 15</p>
+        <p class="hero-names-en">GWAN HYEON &nbsp;·&nbsp; CHAE RIN</p>
+        <div class="hero-symbol">♥</div>
+        <p class="hero-names-kr">관현 &nbsp; 채린</p>
+        <div class="hero-line"></div>
+        <div class="hero-info">
+            2026년 8월 15일 토요일<br>
+            오후 1시 40분<br>
+            더컨벤션 영등포
+        </div>
+    </section>
+
+    <!-- GREETING -->
+    <section class="fade-in">
+        <p class="label">INVITATION</p>
+        <p class="title">초 대 합 니 다</p>
+        <p class="greeting-text">
+            서로가 마주보며 다져온 사랑을<br>
+            이제 함께 걸어갈 큰 사랑으로 키우고자 합니다.<br><br>
+            저희 두 사람이 사랑의 서약을 맺는 자리에<br>
+            오셔서 축복해 주시면 감사하겠습니다.<br><br>
+            <strong>신랑 윤관현 &nbsp;·&nbsp; 신부 이채린</strong>
+        </p>
+        <div class="countdown">
+            <div class="cd-item"><span class="cd-num" id="days">00</span>
+                <div class="cd-lbl">DAYS</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-item"><span class="cd-num" id="hours">00</span>
+                <div class="cd-lbl">HOURS</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-item"><span class="cd-num" id="minutes">00</span>
+                <div class="cd-lbl">MINS</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-item"><span class="cd-num" id="seconds">00</span>
+                <div class="cd-lbl">SECS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="fade-in" style="padding-left:0;padding-right:0;padding-bottom:72px;">
+        <p class="label">GALLERY</p>
+        <p class="title">갤 러 리</p>
+        <div class="gallery-grid">
+            <div class="g-item"><img src="./images/image_01.jpg" alt="image_01"></div>
+            <div class="g-item"><img src="./images/image_02.jpg" alt="image_02"></div>
+            <div class="g-item"><img src="./images/image_03.jpg" alt="image_03"></div>
+            <div class="g-item"><img src="./images/image_04.jpg" alt="image_04"></div>
+            <div class="g-item"><img src="./images/image_05.jpg" alt="image_05"></div>
+            <div class="g-item"><img src="./images/image_06.jpg" alt="image_06"></div>
+            <div class="g-item"><img src="./images/image_07.jpg" alt="image_07"></div>
+            <div class="g-item"><img src="./images/image_08.jpg" alt="image_08"></div>
+            <div class="g-item"><img src="./images/image_09.jpg" alt="image_09"></div>
+            <div class="g-item"><img src="./images/image_10.jpg" alt="image_10"></div>
+            <div class="g-item"><img src="./images/image_11.jpg" alt="image_11"></div>
+            <div class="g-item"><img src="./images/image_12.jpg" alt="image_12"></div>
+            <div class="g-item"><img src="./images/image_13.jpg" alt="image_13"></div>
+            <div class="g-item"><img src="./images/image_14.jpg" alt="image_14"></div>
+            <div class="g-item"><img src="./images/image_15.jpg" alt="image_15"></div>
+            <div class="g-item"><img src="./images/image_16.jpg" alt="image_16"></div>
+            <div class="g-item"><img src="./images/image_17.jpg" alt="image_17"></div>
+            <div class="g-item"><img src="./images/image_18.jpg" alt="image_18"></div>
+            <div class="g-item"><img src="./images/image_19.jpg" alt="image_19"></div>
+            <div class="g-item"><img src="./images/image_20.jpg" alt="image_20"></div>
+            <div class="g-item"><img src="./images/image_21.jpg" alt="image_21"></div>
+        </div>
+    </section>
+
+    <!-- VENUE -->
+    <section class="fade-in">
+        <p class="label">VENUE</p>
+        <p class="title">예 식 안 내</p>
+        <div class="venue-card">
+            <div class="v-date">2026. 08. 15</div>
+            <div class="v-time">토요일 · 오후 1시 40분</div>
+            <div class="v-divider"></div>
+            <div class="v-name">더컨벤션 영등포</div>
+            <div class="v-hall">
+                2층 다이너스티홀 (단독홀)<br>
+                3층 연회장
+            </div>
+            <div class="v-addr">서울 영등포구 국회대로38길 2</div>
+        </div>
+
+        <div class="map-placeholder">
+            <div class="map-icon">📍</div>
+            <div>더컨벤션 영등포</div>
+            <div style="font-size:11px;color:var(--muted);">서울 영등포구 국회대로38길 2</div>
+        </div>
+        <div class="map-buttons">
+            <a href="https://map.kakao.com/link/search/더컨벤션영등포" target="_blank" class="map-btn primary">카카오맵</a>
+            <a href="https://map.naver.com/v5/search/더컨벤션+영등포" target="_blank" class="map-btn">네이버맵</a>
+            <a href="https://maps.google.com/?q=서울+영등포구+국회대로38길+2" target="_blank" class="map-btn">구글맵</a>
+        </div>
+    </section>
+
+    <!-- TRANSPORT -->
+    <section class="fade-in">
+        <p class="label">TRANSPORT</p>
+        <p class="title">오 시 는 길</p>
+
+        <div class="transport-item">
+            <div class="t-title">지하철</div>
+            <div class="t-desc">
+                5호선 영등포구청역 1번 출구<br>
+                도보 약 5분
+            </div>
+        </div>
+        <div class="transport-item">
+            <div class="t-title">버스</div>
+            <div class="t-desc">
+                영등포구청 정류장 하차<br>
+                간선 5713 · 6623 · 6631
+            </div>
+        </div>
+        <div class="transport-item">
+            <div class="t-title">주차</div>
+            <div class="t-desc">
+                건물 내 주차 가능<br>
+                예식 시간 기준 2시간 무료
+            </div>
+        </div>
+    </section>
+
+    <!-- GUESTBOOK -->
+    <section class="fade-in">
+        <p class="label">GUESTBOOK</p>
+        <p class="title">방 명 록</p>
+        <div id="gbList"></div>
+        <form class="gb-form" id="gbForm">
+            <div class="gb-row">
+                <input type="text" class="f-input" id="gbName" placeholder="이름" maxlength="20" required>
+                <input type="password" class="f-input" id="gbPw" placeholder="비밀번호" maxlength="20" required>
+            </div>
+            <textarea class="f-input" id="gbMsg" placeholder="축하 메시지를 남겨주세요 ♥" maxlength="200" required></textarea>
+            <button type="submit" class="f-submit">남 기 기</button>
+        </form>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="fade-in">
+        <p class="label">ACCOUNT</p>
+        <p class="title">마음 전하실 곳</p>
+        <div class="acc-item">
+            <div>
+                <div class="acc-role">신 랑</div>
+                <div class="acc-name">윤관현</div>
+                <div class="acc-num">신한 110-426-187302</div>
+            </div>
+            <button class="copy-btn" onclick="copyAcc('신한 110-426-187302')">복사</button>
+        </div>
+        <div class="acc-item">
+            <div>
+                <div class="acc-role">신 부</div>
+                <div class="acc-name">이채린</div>
+                <div class="acc-num">추후 추가 예정</div>
+            </div>
+            <button class="copy-btn" disabled>추가 예정</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-names">Gwan Hyeon &amp; Chae Rin</div>
+        <div class="footer-date">2026 · 08 · 15</div>
+    </footer>
+
+    <div class="copy-toast" id="toast">계좌번호가 복사되었습니다</div>
+
+    <script>
+        // ── 카운트다운 ──
+        (function countdown() {
+            const wedding = new Date('2026-08-15T13:00:00');
+            function tick() {
+                const diff = wedding - new Date();
+                if (diff <= 0) {
+                    document.querySelector('.countdown').innerHTML =
+                        '<p style="color:var(--gold);letter-spacing:3px;font-size:14px;">오늘이 그날입니다 ♥</p>';
+                    return;
+                }
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor(diff % 86400000 / 3600000);
+                const m = Math.floor(diff % 3600000 / 60000);
+                const s = Math.floor(diff % 60000 / 1000);
+                document.getElementById('days').textContent = String(d).padStart(2, '0');
+                document.getElementById('hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+
+        // ── 계좌 복사 ──
+        function copyAcc(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const t = document.getElementById('toast');
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 2200);
+            });
+        }
+
+        // ── 방명록 (localStorage) ──
+        function dateStr() {
+            const n = new Date();
+            return `${n.getFullYear()}.${String(n.getMonth() + 1).padStart(2, '0')}.${String(n.getDate()).padStart(2, '0')}`;
+        }
+        function renderGb() {
+            const entries = JSON.parse(localStorage.getItem('wb_guestbook') || '[]');
+            const el = document.getElementById('gbList');
+            if (!entries.length) {
+                el.innerHTML = '<p class="gb-empty">첫 번째 축하 메시지를 남겨주세요 ♥</p>';
+                return;
+            }
+            el.innerHTML = entries.map(e => `
+        <div class="gb-entry">
+            <div class="gb-meta">
+                <span class="gb-name">${e.name}</span>
+                <span class="gb-date">${e.date}</span>
+            </div>
+            <div class="gb-msg">${e.msg}</div>
+        </div>
+    `).join('');
+        }
+        document.getElementById('gbForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const entries = JSON.parse(localStorage.getItem('wb_guestbook') || '[]');
+            entries.unshift({
+                name: document.getElementById('gbName').value.trim(),
+                msg: document.getElementById('gbMsg').value.trim(),
+                date: dateStr()
+            });
+            localStorage.setItem('wb_guestbook', JSON.stringify(entries));
+            this.reset();
+            renderGb();
+        });
+        renderGb();
+
+        // ── 스크롤 페이드인 ──
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+    </script>
+</body>
+
+</html>
